@@ -1,0 +1,14 @@
+{
+  "name": "leetlens",
+  "version": "1.0.0",
+  "description": "Chrome extension: live time & space complexity analysis, AI optimal targets and DSA autocomplete inside LeetCode.",
+  "author": "Sasivisvan",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/",
+    "icons": "node scripts/make-icons.js",
+    "zip": "rm -f leetlens.zip && zip -r leetlens.zip manifest.json src styles popup icons -x '*.DS_Store'"
+  },
+  "repository": { "type": "git", "url": "https://github.com/Sasivisvan/leetlens.git" }
+}

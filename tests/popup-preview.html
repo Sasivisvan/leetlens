@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<!-- Dev preview of the popup with mocked chrome.* APIs: python3 -m http.server, then open /tests/popup-preview.html -->
+<html><head><meta charset="utf-8"><title>LeetLens popup preview</title>
+<script>
+  const store = { sync: { settings: { provider: 'claude', claudeModel: 'sonnet', claudeEffort: 'high' } }, local: {} };
+  const area = (name) => ({
+    get: async (k) => (typeof k === 'string' ? { [k]: store[name][k] } : { ...store[name] }),
+    set: async (o) => Object.assign(store[name], o),
+    remove: async (k) => delete store[name][k],
+  });
+  window.chrome = {
+    storage: { sync: area('sync'), local: area('local'), onChanged: { addListener() {} } },
+    runtime: {
+      getManifest: () => ({ version: '1.0.0' }),
+      lastError: null,
+      sendMessage: (msg, cb) => setTimeout(() => cb(msg.op === 'claude.ping' && !location.search.includes('nobridge') ? { ok: true, result: { ok: true, claude: '2.1.348 (Claude Code)' } } : { ok: false, error: 'Claude Code bridge not installed.' }), 400),
+    },
+    extension: {},
+  };
+</script>
+</head><body></body>
+<script>
+  fetch('../popup/popup.html?t=' + Date.now()).then((r) => r.text()).then((html) => {
+    const doc = new DOMParser().parseFromString(html, 'text/html');
+    document.head.insertAdjacentHTML('beforeend', '<link rel="stylesheet" href="../popup/popup.css?t=' + Date.now() + '">');
+    document.body.innerHTML = doc.body.innerHTML.replace(/<script[\s\S]*?<\/script>/g, '');
+    document.querySelectorAll('img').forEach((i) => (i.src = '../icons/icon48.png'));
+    for (const src of ['../src/models.js', '../popup/popup.js?t=' + Date.now()]) {
+      const s = document.createElement('script'); s.src = src; s.async = false; document.body.appendChild(s);
+    }
+  });
+</script></html>

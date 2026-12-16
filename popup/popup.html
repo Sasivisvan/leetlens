@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LeetLens</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="wrap">
+      <header class="top">
+        <img src="../icons/icon48.png" alt="" width="28" height="28" />
+        <div>
+          <h1>LeetLens</h1>
+          <p class="muted">Complexity analyzer for LeetCode</p>
+        </div>
+        <span class="ver" id="ver"></span>
+      </header>
+
+      <section class="welcome" id="welcome" hidden>
+        <p><b>Welcome!</b> Open any LeetCode problem and click <span class="kbd">Analyze</span> next to Submit (or press <span class="kbd">⌥ A</span>).</p>
+        <p class="muted">AI is <b>optional</b>. Complexity analysis, autocomplete, notes and snapshots work right away with no key. You can set up Claude Code or Gemini any time from the toolbar icon.</p>
+        <div class="welcome-actions">
+          <button class="btn primary" id="finishSetup">Finish setup &amp; open LeetCode</button>
+        </div>
+      </section>
+
+      <!-- AI provider -->
+      <section class="card">
+        <h2>AI provider <span class="opt">optional</span></h2>
+        <p class="muted small">Only needed for the two AI cards (optimal target &amp; code review). Skip it if you like.</p>
+        <div class="seg" role="tablist" id="providerSeg">
+          <button role="tab" data-provider="claude">
+            <span class="dot"></span>Claude Code <small>local</small>
+          </button>
+          <button role="tab" data-provider="gemini">
+            <span class="dot"></span>Gemini API <small>your key</small>
+          </button>
+        </div>
+
+        <div id="claudePane" class="pane">
+          <label class="field">
+            <span>Model</span>
+            <select id="claudeModel"></select>
+          </label>
+          <label class="field">
+            <span>Effort</span>
+            <select id="claudeEffort"></select>
+          </label>
+          <div class="status-row">
+            <span class="status" id="claudeStatus">Not checked</span>
+            <button class="btn" id="claudeTest">Test connection</button>
+          </div>
+          <details class="help" id="claudeHelp">
+            <summary>Set up the Claude Code bridge</summary>
+            <p>Uses the <b>Claude Code CLI already signed in on this computer</b>, so there's no API key to paste. Run once in a terminal:</p>
+            <pre><code>cd path/to/leetlens
+./native-host/install.sh</code></pre>
+            <p>Then reload the extension. Prompts run with all tools disabled, in an empty folder.</p>
+          </details>
+        </div>
+
+        <div id="geminiPane" class="pane" hidden>
+          <label class="field">
+            <span>API key <small class="muted">optional, only if you use Gemini</small></span>
+            <div class="keyrow">
+              <input id="geminiKey" type="password" placeholder="Paste your Gemini API key" autocomplete="off" spellcheck="false" />
+              <button class="icon" id="toggleKey" title="Show / hide">👁</button>
+            </div>
+          </label>
+          <div class="status-row">
+            <span class="status" id="geminiStatus">No key saved</span>
+            <div class="row-gap">
+              <button class="btn ghost" id="geminiClear">Remove</button>
+              <button class="btn primary" id="geminiSave">Save &amp; verify</button>
+            </div>
+          </div>
+          <label class="field">
+            <span>Model <small class="muted">most powerful first</small></span>
+            <select id="geminiModel"></select>
+          </label>
+          <p class="muted small">
+            Get a free key at <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a>. The key stays in this browser's extension storage and is only sent to Google's API, never to web pages.
+          </p>
+        </div>
+      </section>
+
+      <!-- Editor -->
+      <section class="card">
+        <h2>Editor</h2>
+        <label class="toggle"><input type="checkbox" data-key="autocomplete" /><span>Autocomplete in the code editor</span></label>
+        <label class="toggle"><input type="checkbox" data-key="snippets" /><span>DSA snippets <small class="muted">(bs, bfs, dfs, uf, dijkstra…)</small></span></label>
+        <label class="toggle"><input type="checkbox" data-key="identifiers" /><span>Suggest identifiers from my code</span></label>
+      </section>
+
+      <!-- Analyzer -->
+      <section class="card">
+        <h2>Analyzer</h2>
+        <label class="toggle"><input type="checkbox" data-key="liveAnalysis" /><span>Live re-analysis while typing</span></label>
+        <label class="toggle"><input type="checkbox" data-key="showWarnings" /><span>Show pitfall checks</span></label>
+        <label class="toggle"><input type="checkbox" data-key="spoilerFree" /><span>Spoiler-free <small class="muted">(blur topics, hints, techniques)</small></span></label>
+        <label class="toggle"><input type="checkbox" data-key="shortcut" /><span>Shortcut <span class="kbd">⌥ A</span> / <span class="kbd">Alt A</span> to toggle panel</span></label>
+      </section>
+
+      <footer class="foot">
+        <a href="https://github.com/Sasivisvan/leetlens" target="_blank" rel="noopener">GitHub</a>
+        <span>·</span>
+        <span>Made by Sasivisvan</span>
+      </footer>
+    </main>
+    <script src="../src/models.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>
