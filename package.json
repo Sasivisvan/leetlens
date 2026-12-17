@@ -8,7 +8,10 @@
   "scripts": {
     "test": "node --test tests/",
     "icons": "node scripts/make-icons.js",
-    "zip": "rm -f leetlens.zip && zip -r leetlens.zip manifest.json src styles popup icons -x '*.DS_Store'"
+    "zip": "node scripts/build-store.js"
   },
-  "repository": { "type": "git", "url": "https://github.com/Sasivisvan/leetlens.git" }
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Sasivisvan/leetlens.git"
+  }
 }

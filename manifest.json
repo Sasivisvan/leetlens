@@ -3,7 +3,7 @@
   "name": "LeetLens — Complexity Analyzer for LeetCode",
   "short_name": "LeetLens",
   "version": "1.0.0",
-  "description": "Analyze time & space complexity right inside LeetCode, get the optimal target via Claude Code or Gemini, plus smart autocomplete, notes and snapshots.",
+  "description": "Live time & space complexity analysis inside LeetCode, AI optimal targets via Claude Code or Gemini, smart autocomplete and notes.",
   "author": "Sasivisvan",
   "homepage_url": "https://github.com/Sasivisvan/leetlens",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAlYjuFwuRfFl8n+4GDVj9/KN3YvBjxrwrX7c5hY+ZKiiG/nkfDw3mP8LPl1LcOdDj5BQTc9AAGuzFruZkyWI2TWq7MRaXCGIKkCqHI9XLidtFWE3x31gDXvXvQMA7cCt/sxt3iLb7f15aDUEhhK4O5JDLFBSxqxy3jZcEWV+pcBPDEC7NaASppdenmxxetAjSATzi8LCJApy19U1NNOBwBumKUEQ9uUi7/nNEqGGhQThpeu1sfAVrOhULhnAeqfZ/UAHLvtXGTRzX9CnHrx3/x0gHebtHmoglY7H4Fm7CE7YKIgmQf0tK9FQW9vpD4oN+YNm1NsP5yaNm1A3YBLT8wwIDAQAB",

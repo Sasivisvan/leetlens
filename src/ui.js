@@ -261,10 +261,13 @@
         c.x = +ex[1];
         p = p.replace(/\d+\^\(?[a-z]+\)?/g, '');
       }
+      // min(a, b) ≤ a ; max(a, b) ~ a + b
+      p = p.replace(/min\(([^,()]+),[^()]*\)/g, '$1').replace(/max\(([^,()]+),([^()]*)\)/g, '$1');
       const logs = p.match(/log(\^?\d)?/g) || [];
       for (const lg of logs) c.l += /\d/.test(lg) ? +lg.replace(/\D/g, '') : 1;
       p = p.replace(/log(\^?\d)?(\(?[a-z0-9]*\)?)?/g, '');
-      const vars = p.match(/[a-z](\^\d+(\.\d+)?)?/g) || [];
+      // single-letter variables only (ignore words such as "alphabet")
+      const vars = p.match(/(?<![a-z])[a-z](?![a-z])(\^\d+(\.\d+)?)?/g) || [];
       for (const v of vars) c.e += v.includes('^') ? parseFloat(v.split('^')[1]) : 1;
       if (!best || cmpC(c, best) > 0) best = c;
     }

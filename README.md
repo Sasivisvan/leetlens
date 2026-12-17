@@ -13,11 +13,11 @@ Live time & space complexity · AI-powered *optimal* targets (no spoilers) · DS
   <img alt="Claude Code" src="https://img.shields.io/badge/AI-Claude%20Code-D97757?logo=anthropic&logoColor=white" />
   <img alt="Gemini" src="https://img.shields.io/badge/AI-Gemini%20API-8E75B2?logo=googlegemini&logoColor=white" />
   <img alt="No build step" src="https://img.shields.io/badge/build-none-2cbb5d" />
-  <img alt="Tests" src="https://img.shields.io/badge/tests-50%20passing-2cbb5d" />
+  <img alt="Tests" src="https://img.shields.io/badge/tests-52%20passing-2cbb5d" />
   <img alt="License" src="https://img.shields.io/badge/license-MIT-ffa116" />
 </p>
 
-<img src="docs/screenshots/analysis.jpg" alt="LeetLens analysis panel inside LeetCode" width="900" />
+<img src="store/promo-marquee.jpg" alt="LeetLens: know your Big-O before you hit Submit" width="900" />
 
 </div>
 
@@ -75,11 +75,16 @@ LeetCode ships Monaco with suggestions **turned off**. LeetLens turns them on an
 </tr>
 </table>
 
+### 📸 Showcase
+
 <div align="center">
-<img src="docs/screenshots/review.jpg" alt="AI code review card" width="440" />
-<img src="docs/screenshots/problem.jpg" alt="Problem tab" width="440" />
+<img src="store/screenshot-1.jpg" alt="Live complexity analysis with the time-limit verdict and the AI optimal target" width="880" />
+<br/><br/>
+<img src="store/screenshot-2.jpg" alt="AI code review: bottleneck lines, spoiler-blurred nudges, edge cases" width="436" />
+<img src="store/screenshot-3.jpg" alt="Autocomplete with DSA snippets in LeetCode's editor" width="436" />
 <br/>
-<img src="docs/screenshots/autocomplete.jpg" alt="Autocomplete snippets in the LeetCode editor" width="440" />
+<img src="store/screenshot-4.jpg" alt="Problem tab: hints, topics and stats" width="436" />
+<img src="store/screenshot-5.jpg" alt="Settings popup: Claude Code or Gemini, both optional" width="436" />
 </div>
 
 ---
@@ -185,9 +190,10 @@ flowchart LR
 No build step: the folder *is* the extension.
 
 ```bash
-npm test                 # 50 tests (node:test), no dependencies
+npm test                 # 52 tests (node:test), no dependencies
 npm run icons            # regenerate icons/*.png
-npm run zip              # package leetlens.zip for the Chrome Web Store
+npm run zip              # dist/leetlens-<version>.zip for the Chrome Web Store (strips "key")
+node store/design/render.js   # re-render the store screenshots and promo tiles
 ```
 
 ```
@@ -207,6 +213,7 @@ leetlens/
 ├── styles/leetlens.css  # uses LeetCode's theme variables
 ├── popup/               # settings: provider, model pickers, toggles
 ├── native-host/         # Claude Code bridge + installer
+├── store/               # Web Store listing copy + graphics
 └── tests/
 ```
 
@@ -217,6 +224,8 @@ leetlens/
 - Everything except AI requests runs **locally in your browser**. Notes and snapshots live in `chrome.storage.local`.
 - AI requests send the problem statement (and, for reviews, your code) only to the provider **you** pick: your local Claude Code CLI or Google's Gemini API.
 - No analytics, no tracking, no third-party servers.
+
+Full policy: [PRIVACY.md](PRIVACY.md).
 
 ---
 

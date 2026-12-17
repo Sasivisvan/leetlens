@@ -1242,7 +1242,21 @@
     for (const call of model.calls) {
       if (!call.loop) continue;
       if (!/^(push_back|emplace_back|push|append|add|offer|insert|put|appendleft|unshift|enqueue|emplace|addLast|addFirst|Add|Push|Enqueue|setdefault)$/.test(call.name)) continue;
-      const c = cum(call.loop);
+      let c = cum(call.loop);
+      // a collection re-created inside a loop only lives for one iteration of that loop
+      if (call.obj) {
+        const declRe = new RegExp('(?:^|[^\\w.])' + call.obj.replace(/\$/g, '\\$') + '\\s*(?::[^=;\\n]*)?(?:=(?!=)|;|\\(|\\{|:=)');
+        const declLine = lines.findIndex((ln) => declRe.test(ln)) + 1;
+        if (declLine > 0) {
+          let inner = null;
+          for (const L of model.loops) {
+            if (L.fn !== call.fn || L.line > declLine || (L.endLine || L.line) < declLine) continue;
+            if (L.line === declLine && L.kind !== 'comprehension') continue; // declared in the loop header itself
+            if (!inner || cum(L).e > cum(inner).e) inner = L;
+          }
+          if (inner) c = { ...c, e: Math.max(0, c.e - cum(inner).e) };
+        }
+      }
       if (c.e >= 1) add(capC(C(Math.min(2, Math.floor(c.e)))), (call.obj ? call.obj + '.' : '') + call.name + '() in a loop', call.line);
     }
     for (const r of recs) {

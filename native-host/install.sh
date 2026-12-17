@@ -1,18 +1,30 @@
 #!/usr/bin/env bash
 # LeetLens — installs the Claude Code native messaging host for Chrome-based browsers.
 # Usage: ./native-host/install.sh [--id <extension-id>]
+# By default the host trusts both the unpacked dev build and the Chrome Web Store build.
 set -euo pipefail
 
 HOST_NAME="com.leetlens.claude"
 # Stable ID derived from the "key" in manifest.json (same for every unpacked install).
-EXT_ID="kfgnkldlmkncammgafhfjmdpapakdnek"
+DEV_ID="kfgnkldlmkncammgafhfjmdpapakdnek"
+# ID assigned by the Chrome Web Store (fill in once the listing exists).
+STORE_ID=""
+EXTRA_ID=""
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
-    --id) EXT_ID="$2"; shift 2 ;;
+    --id) EXTRA_ID="$2"; shift 2 ;;
     -h|--help) echo "Usage: $0 [--id <extension-id>]"; exit 0 ;;
     *) echo "Unknown option: $1" >&2; exit 1 ;;
   esac
+done
+
+ORIGINS=""
+for id in "$DEV_ID" "$STORE_ID" "$EXTRA_ID"; do
+  [[ -n "$id" ]] || continue
+  [[ "$id" =~ ^[a-p]{32}$ ]] || { echo "Invalid extension id: $id" >&2; exit 1; }
+  [[ "$ORIGINS" == *"$id"* ]] && continue
+  ORIGINS+="${ORIGINS:+, }\"chrome-extension://$id/\""
 done
 
 DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -56,7 +68,7 @@ MANIFEST=$(cat <<EOF
   "description": "LeetLens bridge to the local Claude Code CLI",
   "path": "$WRAPPER",
   "type": "stdio",
-  "allowed_origins": ["chrome-extension://$EXT_ID/"]
+  "allowed_origins": [$ORIGINS]
 }
 EOF
 )
@@ -107,4 +119,4 @@ if [[ "$PING" == *'"ok":true'* ]]; then ok "Self-test passed: $PING"; else warn 
 
 echo
 bold "Done. Reload the LeetLens extension (chrome://extensions) and pick \"Claude Code\" in its popup."
-[[ "$EXT_ID" == "kfgnkldlmkncammgafhfjmdpapakdnek" ]] || warn "Using custom extension id $EXT_ID"
+[[ -z "$EXTRA_ID" ]] || warn "Also trusting custom extension id $EXTRA_ID"

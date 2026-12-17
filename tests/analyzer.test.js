@@ -189,6 +189,32 @@ public:
         return c;
     }
 };`, 'O(n²)', 'O(1)'],
+  ['java set re-created per iteration is O(n) space', 'java', `class Solution {
+    public int lengthOfLongestSubstring(String s) {
+        int best = 0;
+        for (int i = 0; i < s.length(); i++) {
+            for (int j = i; j < s.length(); j++) {
+                Set<Character> seen = new HashSet<>();
+                boolean ok = true;
+                for (int k = i; k <= j; k++) {
+                    if (!seen.add(s.charAt(k))) { ok = false; break; }
+                }
+                if (ok) best = Math.max(best, j - i + 1);
+            }
+        }
+        return best;
+    }
+}`, 'O(n³)', 'O(n)'],
+  ['cpp pairs collected in nested loops is O(n²) space', 'cpp', `class Solution {
+public:
+    vector<vector<int>> pairs(vector<int>& a) {
+        vector<vector<int>> res;
+        for (int i = 0; i < a.size(); i++)
+            for (int j = i + 1; j < a.size(); j++)
+                res.push_back({a[i], a[j]});
+        return res;
+    }
+};`, 'O(n²)', 'O(n²)'],
   // ---------------- Python ----------------
   ['py two-sum hash', 'python3', `class Solution:
     def twoSum(self, nums: List[int], target: int) -> List[int]:

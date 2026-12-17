@@ -6,3 +6,6 @@ native-host/leetlens-host.sh
 *.crx
 node_modules/
 .DS_Store
+
+# store build output
+dist/
