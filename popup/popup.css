@@ -367,3 +367,16 @@ code {
   font-size: 10px;
   letter-spacing: 0.04em;
 }
+
+/* Firefox built-in data consent */
+.consent {
+  margin: 10px 0 4px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 161, 22, 0.35);
+  background: rgba(255, 161, 22, 0.08);
+  display: grid;
+  gap: 8px;
+}
+.consent p { margin: 0; }
+.consent .btn { justify-self: start; }

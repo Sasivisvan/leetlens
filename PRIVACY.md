@@ -25,6 +25,8 @@ AI features are **optional** and off unless you set them up. When you click an A
 
 Nothing is sent to the developer or to any other third party.
 
+In Firefox, the add-on declares this as optional `websiteContent` data collection. Nothing is sent until you click **Allow AI data sharing** in the popup and confirm Firefox's prompt. You can withdraw consent at any time in `about:addons` → LeetLens → Permissions.
+
 ## What LeetLens does not do
 
 - No analytics, telemetry, tracking or advertising

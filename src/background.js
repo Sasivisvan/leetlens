@@ -1,12 +1,20 @@
 /*
- * LeetLens — background service worker.
+ * LeetLens — background script (service worker in Chrome, event page in Firefox).
  * Routes AI requests to either the local Claude Code CLI (via a native
  * messaging host) or the Gemini API with the user's own key. The key is
  * read from chrome.storage.local here and never handed to web pages.
  */
-importScripts('prompts.js', 'models.js');
+// Chrome runs this as a service worker; Firefox loads prompts.js and models.js
+// itself (manifest background.scripts), where importScripts does not exist.
+if (typeof importScripts === 'function') importScripts('prompts.js', 'models.js');
 
 const NATIVE_HOST = 'com.leetlens.claude';
+// Firefox build only: built-in data consent before page content leaves the browser.
+const DATA_CONSENT = { data_collection: ['websiteContent'] };
+const NEEDS_CONSENT = (() => {
+  const dc = chrome.runtime.getManifest().browser_specific_settings?.gecko?.data_collection_permissions;
+  return !!(dc && dc.optional && dc.optional.includes('websiteContent'));
+})();
 const GEMINI_BASE = 'https://generativelanguage.googleapis.com/v1beta';
 const DEFAULTS = {
   autocomplete: true,
@@ -47,6 +55,17 @@ async function getGeminiKey() {
   return geminiKey || '';
 }
 
+async function ensureConsent() {
+  if (!NEEDS_CONSENT || typeof browser === 'undefined' || !browser.permissions) return;
+  let granted = true;
+  try {
+    granted = await browser.permissions.contains(DATA_CONSENT);
+  } catch (_) {
+    /* older Firefox without data_collection support: nothing to ask */
+  }
+  if (!granted) throw new Error('Firefox needs your OK first: open the LeetLens toolbar popup and click "Allow AI data sharing".');
+}
+
 async function handle(msg) {
   switch (msg.op) {
     case 'ai.request':
@@ -66,6 +85,7 @@ async function handle(msg) {
 async function aiRequest(payload) {
   const task = payload.task;
   if (!LeetLensPrompts.build[task]) throw new Error('Unknown AI task');
+  await ensureConsent();
   const { system, prompt } = LeetLensPrompts.build[task](payload);
   const s = await getSettings();
   const started = Date.now();
@@ -101,9 +121,9 @@ function nativeCall(message, timeoutMs) {
         const err = chrome.runtime.lastError;
         if (err) {
           const m = err.message || String(err);
-          if (/not found|Specified native messaging host/i.test(m)) {
-            reject(new Error('Claude Code bridge not installed. Run native-host/install.sh from the LeetLens folder, then restart Chrome.'));
-          } else if (/Access to the specified native messaging host is forbidden/i.test(m)) {
+          if (/not found|Specified native messaging host|No such native application/i.test(m)) {
+            reject(new Error('Claude Code bridge not installed. Run native-host/install.sh from the LeetLens folder, then restart your browser.'));
+          } else if (/Access to the specified native messaging host is forbidden|not allowed for this extension|does not have permission/i.test(m)) {
             reject(new Error('The Claude Code bridge is installed for a different extension ID. Re-run native-host/install.sh.'));
           } else reject(new Error(m));
           return;

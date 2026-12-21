@@ -55,6 +55,32 @@
     if (value && items.some((m) => m.id === value)) select.value = value;
   };
 
+  /* ---------------- Firefox data consent ---------------- */
+  // Only the Firefox build declares optional data collection in its manifest.
+  const dataCollection = chrome.runtime.getManifest().browser_specific_settings?.gecko?.data_collection_permissions;
+  const consentApi = typeof browser !== 'undefined' && browser.permissions;
+  const WANT = { data_collection: ['websiteContent'] };
+  async function refreshConsent() {
+    if (!consentApi || !dataCollection?.optional?.includes('websiteContent')) return;
+    let granted = true;
+    try {
+      granted = await consentApi.contains(WANT);
+    } catch (_) {
+      /* Firefox without data_collection support */
+    }
+    $('consent').hidden = granted;
+  }
+  $('consentBtn').addEventListener('click', () => {
+    // Firefox closes toolbar popups when its permission prompt opens, so ask from a tab.
+    if (!document.body.classList.contains('page')) {
+      chrome.runtime.openOptionsPage();
+      window.close();
+      return;
+    }
+    consentApi.request(WANT).then(refreshConsent, refreshConsent); // must run inside the click
+  });
+  refreshConsent();
+
   /* ---------------- provider ---------------- */
   function showProvider(p) {
     for (const b of document.querySelectorAll('[data-provider]')) b.setAttribute('aria-selected', String(b.dataset.provider === p));

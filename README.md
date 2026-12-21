@@ -9,7 +9,8 @@
 Live time & space complexity · AI-powered *optimal* targets (no spoilers) · DSA autocomplete · notes & code snapshots
 
 <p>
-  <img alt="Manifest V3" src="https://img.shields.io/badge/Chrome-Manifest%20V3-4285F4?logo=googlechrome&logoColor=white" />
+  <img alt="Chrome" src="https://img.shields.io/badge/Chrome-Manifest%20V3-4285F4?logo=googlechrome&logoColor=white" />
+  <img alt="Firefox" src="https://img.shields.io/badge/Firefox-140%2B-FF7139?logo=firefoxbrowser&logoColor=white" />
   <img alt="Claude Code" src="https://img.shields.io/badge/AI-Claude%20Code-D97757?logo=anthropic&logoColor=white" />
   <img alt="Gemini" src="https://img.shields.io/badge/AI-Gemini%20API-8E75B2?logo=googlegemini&logoColor=white" />
   <img alt="No build step" src="https://img.shields.io/badge/build-none-2cbb5d" />
@@ -91,12 +92,21 @@ LeetCode ships Monaco with suggestions **turned off**. LeetLens turns them on an
 
 ## 🚀 Install
 
-1. **Clone**
-   ```bash
-   git clone https://github.com/Sasivisvan/leetlens.git
-   ```
-2. Open `chrome://extensions`, enable **Developer mode** and click **Load unpacked**, then select the `leetlens` folder.
-3. Open any problem, e.g. [Two Sum](https://leetcode.com/problems/two-sum/), and click **Analyze** next to *Submit*.
+```bash
+git clone https://github.com/Sasivisvan/leetlens.git
+```
+
+**Chrome, Edge, Brave, Arc, Opera** (any Chromium browser)
+1. Open `chrome://extensions` (or `edge://extensions`), enable **Developer mode** and click **Load unpacked**.
+2. Select the `leetlens` folder.
+
+**Firefox, Zen, LibreWolf, Floorp** (Firefox 140+)
+1. Build the Firefox package: `npm run build:firefox`. This creates `dist/firefox/`.
+2. Open `about:debugging#/runtime/this-firefox` → **Load Temporary Add-on…** → pick `dist/firefox/manifest.json`.
+   Or run `npm run run:firefox` to start a clean Firefox with LeetLens loaded.
+3. If you want AI: click **Allow AI data sharing** in the LeetLens popup. Firefox asks for your consent before any page data leaves the browser.
+
+Then open any problem, e.g. [Two Sum](https://leetcode.com/problems/two-sum/), and click **Analyze** next to *Submit*.
 
 The static analyzer, autocomplete, notes and snapshots work immediately. AI features need one of the two providers below.
 
@@ -108,11 +118,11 @@ Pick a provider in the extension popup (toolbar icon). The model pickers list **
 
 ### Option A: Claude Code on your computer (recommended)
 
-Uses the [Claude Code](https://docs.claude.com/claude-code) CLI you're already signed in to, so there's no API key to paste. The extension talks to it through Chrome's [native messaging](https://developer.chrome.com/docs/extensions/develop/concepts/native-messaging).
+Uses the [Claude Code](https://docs.claude.com/claude-code) CLI you're already signed in to, so there's no API key to paste. The extension talks to it through the browser's native messaging ([Chrome](https://developer.chrome.com/docs/extensions/develop/concepts/native-messaging), [Firefox](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/Native_messaging)).
 
 ```bash
 cd leetlens
-./native-host/install.sh        # registers the bridge for Chrome, Brave, Edge, Chromium, Arc
+./native-host/install.sh        # registers the bridge for Chrome, Brave, Edge, Chromium, Arc, Firefox, Zen, LibreWolf…
 ```
 
 Then reload the extension and press **Test connection** in the popup.
@@ -192,7 +202,10 @@ No build step: the folder *is* the extension.
 ```bash
 npm test                 # 52 tests (node:test), no dependencies
 npm run icons            # regenerate icons/*.png
-npm run zip              # dist/leetlens-<version>.zip for the Chrome Web Store (strips "key")
+npm run zip              # dist/leetlens-{chrome,firefox}-<version>.zip store packages
+npm run build:firefox    # dist/firefox/: Firefox build (event page, gecko id, data consent)
+npm run lint:firefox     # Mozilla's addons-linter (what addons.mozilla.org runs)
+npm run test:firefox     # headless Firefox smoke test over WebDriver BiDi (AI=1 for a real AI call)
 node store/design/render.js   # re-render the store screenshots and promo tiles
 ```
 

@@ -1,6 +1,14 @@
-# Chrome Web Store listing — LeetLens
+# Store listings — LeetLens
 
-Copy-paste source for the Developer Dashboard. Upload `dist/leetlens-<version>.zip` (built with `npm run zip`).
+Copy-paste source for the store dashboards. `npm run zip` builds both packages:
+
+| Store | Upload | Dashboard |
+|---|---|---|
+| Chrome Web Store (also used by Brave, Arc, Opera…) | `dist/leetlens-chrome-<version>.zip` | https://chrome.google.com/webstore/devconsole |
+| Microsoft Edge Add-ons (free account) | `dist/leetlens-chrome-<version>.zip` | https://partner.microsoft.com/dashboard/microsoftedge |
+| Firefox Add-ons (AMO), also for Zen, LibreWolf, Floorp (free account) | `dist/leetlens-firefox-<version>.zip` | https://addons.mozilla.org/developers/addon/submit/ |
+
+The Chrome Web Store sections below apply to the other stores too. AMO-specific answers are at the end.
 
 ## Store listing tab
 
@@ -88,3 +96,27 @@ Free · Public · All regions
 ## After publishing
 
 The store assigns a new extension ID, different from the unpacked development ID. Add it to `STORE_ID` in `native-host/install.sh`, so that `install.sh` registers the native host for both IDs without needing `--id`.
+
+---
+
+# Firefox Add-ons (AMO)
+
+1. Sign in at https://addons.mozilla.org/developers/ (a free Mozilla account) and choose **Submit a New Add-on** → **On this site** (listed).
+2. Upload `dist/leetlens-firefox-<version>.zip`. Mozilla's validator should report **0 errors, 0 warnings** (`npm run lint:firefox` runs the same checks).
+3. **Source code:** select **No**. Nothing is minified, transpiled or bundled: the package is the source.
+4. **Listing:** reuse the name, summary and description above. Use **Developer Tools** as the category and **MIT** as the license. Use the same screenshots, the homepage/support URLs and `PRIVACY.md` as the privacy policy.
+5. **Notes for reviewers** (paste):
+
+```
+LeetLens adds a complexity-analysis panel to leetcode.com/problems/* pages.
+
+• Content scripts: one in the ISOLATED world (a storage/AI relay with a whitelist of operations) and the rest in the MAIN world. The MAIN-world scripts are needed to reach LeetCode's Monaco editor (window.monaco) to read code and register completion providers.
+• Data collection: required = none, optional = websiteContent. AI features are off by default. Until the user grants the optional permission from the options page, the background refuses AI requests (ensureConsent() in src/background.js).
+• nativeMessaging: optional bridge to the user's own Claude Code CLI (host "com.leetlens.claude", installed by native-host/install.sh in the public repo). No other native app is contacted.
+• generativelanguage.googleapis.com: only used when the user saves their own Gemini API key. The key stays in storage.local and is never exposed to web pages.
+• No remote code, no analytics, no minification. Source: https://github.com/Sasivisvan/leetlens
+
+To test without AI: open https://leetcode.com/problems/two-sum/ and click "Analyze" next to Submit.
+```
+
+The add-on ID is fixed (`leetlens@sasivisvan`), so the Claude Code bridge installed by `native-host/install.sh` already trusts the AMO build. No extra setup is needed.

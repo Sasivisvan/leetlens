@@ -29,6 +29,10 @@
       <section class="card">
         <h2>AI provider <span class="opt">optional</span></h2>
         <p class="muted small">Only needed for the two AI cards (optimal target &amp; code review). Skip it if you like.</p>
+        <div class="consent" id="consent" hidden>
+          <p class="small">Firefox asks before an add-on sends page data anywhere. Allow LeetLens to send the problem text (and your code, for reviews) to the AI provider you pick, and only when you click an AI action.</p>
+          <button class="btn primary" id="consentBtn">Allow AI data sharing</button>
+        </div>
         <div class="seg" role="tablist" id="providerSeg">
           <button role="tab" data-provider="claude">
             <span class="dot"></span>Claude Code <small>local</small>

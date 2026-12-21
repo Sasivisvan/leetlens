@@ -8,7 +8,12 @@
   "scripts": {
     "test": "node --test tests/",
     "icons": "node scripts/make-icons.js",
-    "zip": "node scripts/build-store.js"
+    "zip": "node scripts/build-store.js",
+    "build:chrome": "node scripts/build-store.js chrome",
+    "build:firefox": "node scripts/build-store.js firefox",
+    "lint:firefox": "npx --yes web-ext@8 lint --source-dir dist/firefox",
+    "run:firefox": "npx --yes web-ext@8 run --source-dir dist/firefox --start-url https://leetcode.com/problems/two-sum/",
+    "test:firefox": "node scripts/firefox-smoke.mjs"
   },
   "repository": {
     "type": "git",
